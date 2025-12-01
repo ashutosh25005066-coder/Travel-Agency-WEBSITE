@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashutosh Verma Travel Agency</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #000; color: #fff; }
+        header { background: #007bff; color: white; padding: 1rem; text-align: center; }
+        nav a { color: white; margin: 0 1rem; text-decoration: none; }
+        main { padding: 2rem; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .gallery img { width: 300px; height: 200px; object-fit: cover; }
+        .package { background: #fff; color: #000; padding: 1rem; margin: 1rem 0; border-radius: 5px; }
+        #booking { background: #fff; color: #000; padding: 2rem; max-width: 600px; margin: 0 auto; }
+        form { display: flex; flex-direction: column; }
+        label { margin-top: 1rem; }
+        input, select { padding: 0.5rem; margin-top: 0.5rem; }
+        button { margin-top: 1rem; padding: 0.75rem; background: #007bff; color: white; border: none; cursor: pointer; }
+        footer { background: #333; color: white; text-align: center; padding: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ashutosh Verma Travel Agency</h1>
+        <nav>
+            <a href="#gallery">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#booking">Book Trip</a>
+            <a href="#tips">Tips</a>
+        </nav>
+    </header>
+    <main>
+        <section id="gallery">
+            <h2>Travel Destinations</h2>
+            <div class="gallery">
+                <img src="https://picsum.photos/300/200?random=10" alt="Destination 1">
+                <img src="https://picsum.photos/300/200?random=11" alt="Destination 2">
+                <img src="https://picsum.photos/300/200?random=12" alt="Destination 3">
+            </div>
+        </section>
+        <section id="packages">
+            <h2>Tour Packages</h2>
+            <div class="package">
+                <h3>Beach Paradise</h3>
+                <p>Relax on tropical beaches. $500</p>
+            </div>
+            <div class="package">
+                <h3>Mountain Adventure</h3>
+                <p>Hike and explore mountains. $700</p>
+            </div>
+        </section>
+        <section id="booking">
+            <h2>Book Your Trip</h2>
+            <form id="bookingForm">
+                <label>Name: <input type="text" id="name" required></label>
+                <label>Email: <input type="email" id="email" required></label>
+                <label>Package: <select id="package" required><option>Beach Paradise</option><option>Mountain Adventure</option></select></label>
+                <label>Date: <input type="date" id="date" required></label>
+                <button type="submit">Book Now</button>
+            </form>
+        </section>
+        <section id="tips">
+            <h2>Travel Tips</h2>
+            <ul>
+                <li>Pack light and versatile clothing.</li>
+                <li>Carry travel insurance.</li>
+                <li>Respect local customs.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Ashutosh Verma Travel Agency</p>
+    </footer>
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const package = document.getElementById('package').value;
+            const date = document.getElementById('date').value;
+            if (name && email && package && date) {
+                alert(`Booking for ${name} on ${date} submitted!`);
+                this.reset();
+            } else {
+                alert('Fill all fields.');
+            }
+        });
+    </script>
+</body>
+</html>
